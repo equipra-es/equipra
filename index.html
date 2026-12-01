@@ -173,36 +173,41 @@
                 </div>
 
                 <div class="panel-card">
-                    <form id="form-visita" class="equipra-form" onsubmit="agendarVisitaEquipra(event)">
+                    <form id="form-visita"
+                          class="equipra-form"
+                          action="https://docs.google.com/forms/d/e/1FAIpQLScj0_-1wvoKw3mtdzOQ8DojK09YPisb1eCdErAM5gltA4F3Rw/formResponse"
+                          method="POST"
+                          target="hidden_iframe"
+                          onsubmit="agendarVisitaEquipra(event)">
                         <div class="form-group">
                             <label for="visita-empresa">Empresa y persona de contacto</label>
-                            <input type="text" id="visita-empresa" placeholder="Ej. Talleres Deusto · Mikel" required>
+                            <input type="text" id="visita-empresa" name="entry.1215167924" placeholder="Ej. Talleres Deusto · Mikel" required>
                         </div>
 
                         <div class="form-group">
                             <label for="visita-modalidad">Modalidad de la cita</label>
-                            <select id="visita-modalidad" required>
-                                <option value="oficina">Visita en sede de EQUIPRA (Deusto)</option>
-                                <option value="online">Videollamada</option>
+                            <select id="visita-modalidad" name="entry.26335747" required>
+                                <option value="Visita en sede de EQUIPRA (Deusto)">Visita en sede de EQUIPRA (Deusto)</option>
+                                <option value="Videollamada">Videollamada</option>
                             </select>
                         </div>
 
                         <div class="form-row-2">
                             <div class="form-group">
                                 <label for="visita-fecha">Fecha preferente (lunes y jueves)</label>
-                                <select id="visita-fecha" required>
+                                <select id="visita-fecha" name="entry.540083044" required>
                                     <option value="">Selecciona una fecha...</option>
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label for="visita-hora">Hora preferente</label>
-                                <select id="visita-hora" required>
-                                    <option value="nueve">09:00 h</option>
-                                    <option value="nueve1">09:30 h</option>
-                                    <option value="diez">10:00 h</option>
-                                    <option value="diez1">10:30 h</option>
-                                    <option value="once">11:00 h</option>
-                                    <option value="once1">11:30 h</option>
+                                <select id="visita-hora" name="entry.1472434346" required>
+                                    <option value="09:00 h">09:00 h</option>
+                                    <option value="09:30 h">09:30 h</option>
+                                    <option value="10:00 h">10:00 h</option>
+                                    <option value="10:30 h">10:30 h</option>
+                                    <option value="11:00 h">11:00 h</option>
+                                    <option value="11:30 h">11:30 h</option>
                                 </select>
                             </div>
                         </div>
@@ -301,7 +306,7 @@
         }, 500);
     }
 
-    (function cargarLunesYJuevesDosMeses() {
+    (function cargarLunesYJuevesUnMes() {
         const selectFecha = document.getElementById('visita-fecha');
         if (!selectFecha) return;
 
@@ -309,7 +314,7 @@
         hoy.setHours(0, 0, 0, 0);
 
         const limite = new Date(hoy);
-        limite.setMonth(limite.getMonth() + 2);
+        limite.setMonth(limite.getMonth() + 1);
 
         const cursor = new Date(hoy);
         cursor.setDate(cursor.getDate() + 1);
@@ -328,14 +333,10 @@
         while (cursor <= limite) {
             const diaSemana = cursor.getDay();
             if (diaSemana === 1 || diaSemana === 4) {
-                const año = cursor.getFullYear();
-                const mes = String(cursor.getMonth() + 1).padStart(2, '0');
-                const dia = String(cursor.getDate()).padStart(2, '0');
-                const valorISO = `${año}-${mes}-${dia}`;
-
+                const textoFecha = `${nombresDia[diaSemana]} ${formateador.format(cursor)}`;
                 const option = document.createElement('option');
-                option.value = valorISO;
-                option.textContent = `${nombresDia[diaSemana]} ${formateador.format(cursor)}`;
+                option.value = textoFecha;
+                option.textContent = textoFecha;
                 selectFecha.appendChild(option);
             }
             cursor.setDate(cursor.getDate() + 1);
@@ -343,9 +344,10 @@
     })();
 
     function agendarVisitaEquipra(event) {
-        event.preventDefault();
-        alert('Solicitud de visita comercial registrada. Nuestro departamento comercial confirmará la cita contigo.');
-        document.getElementById('form-visita').reset();
+        setTimeout(function () {
+            alert('Solicitud de visita comercial registrada. Nuestro departamento comercial confirmará la cita contigo.');
+            document.getElementById('form-visita').reset();
+        }, 500);
     }
     </script>
 
